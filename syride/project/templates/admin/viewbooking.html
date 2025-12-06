@@ -1,0 +1,70 @@
+{% extends 'adminbase.html' %}
+{% block content %}
+<div class='text-center text-white'><h3>view booking</h3>
+<table class="table table-dark table-striped table-bordered table-sm" id="t3">
+    <thead>
+        <tr>
+            <td colspan="8">
+                <h1 class="text-center text-white">Booking Report</h1>
+            </td>
+        </tr>
+        <tr>
+            <th>username</th>
+            <th>vehicle name</th>
+            <th>vehicle number</th>
+            <th>seat number</th>
+            <th>source</th>
+            <th>destination</th>
+            <th>TRAVELING date</th>
+            <th>waiting place</th>
+        </tr>
+    </thead>
+
+    <!--</thead>-->
+    <tbody>
+    {% for b1 in b %}
+    <tr>
+   
+    <td>{{ b1.username }}</td>
+    
+    <td>{{ b1.vname }}</td>
+    <td>{{ b1.vnumber}}</td>
+    <td>{{ b1.seatnum }}</td>
+    <td>{{ b1.source }}</td>x
+    <td>{{ b1.destin }}</td>
+    <td>{{ b1.tdate }}</td>
+    <td>{{ b1.waitp }}</td>
+
+   <!--<td>
+        <a href="/paybill2/{{ b1.bid }}"><span class="glyphicon glyphicon-pencil">pay bill</span></a>
+   <a href="/deletevehicle/{{ b1.vid}}"><span class="glyphicon glyphicon-remove"></span>Delete</a>
+    </td>-->
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+</div>
+    <div class='text-white'>To Download the report click onm below button</div>
+    <button type="button" class="btn btn-success" onclick="Export()">
+        Download
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v4c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2v-4M17 9l-5 5-5-5M12 12.8V2.5"/></svg>
+    </button> 
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+    <script type="text/javascript">
+        function Export() {
+            html2canvas(document.getElementById('t3'), {
+                onrendered: function (canvas) {
+                    var data = canvas.toDataURL();
+                    var docDefinition = {
+                        content: [{
+                            image: data,
+                            width: 500
+                        }]
+                    };
+                    pdfMake.createPdf(docDefinition).download("booking_list.pdf");
+                }
+            });
+        }
+    </script>
+    {%endblock%}

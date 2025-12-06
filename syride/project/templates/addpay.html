@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+{% extends 'vehiclebase.html' %}
+{% block content %}
+    <div class="container-fluid">
+        {% load static %}
+     <!--  <img src="{% static 'CreditCardBanner2.png' %}" alt="person image"/>-->
+<h1>ADD VEHICLE WITH TRAVELING DESTINATION </h1>
+    <form method="POST" class="post-form" action="/payadd">
+        {% csrf_token %}
+        <table class="table table-striped table-bordered table-sm" style="width: 50%">
+            
+            <!--<tr>
+                <td>Register as:</td>
+               <td> 
+                <select name="rol" class="form-control">
+                    <option value="passenger">passenger</option>
+                    <option value="vehicle">vehicle_owner</option>
+                </select>
+            </tr>-->
+            <input type="hidden" name="bid"  class="form-control" value="{{usr.bid}}">
+            <tr>
+                <td>passenger Name:</td>
+                <td><input type="text" name="username"  class="form-control" value="{{ usr.username }}" readonly></td>
+            </tr>
+            <tr>
+                <td>vehicle owner:</td>
+                <td><input type="text" name="viowner"  class="form-control" value="{{ usr.viowner }}" readonly></td>
+            </tr>
+            <tr>
+                <td>vehicle name:</td>
+                <td><input type="text" name="vname"  class="form-control" value="{{ usr.vname }}" readonly></td>
+            </tr>
+            <tr>
+                <td>vehicle number:</td>
+                <td><input type="text" name="vnumber"  class="form-control" value="{{ usr.vnumber }}" readonly></td>
+            </tr>
+           
+            <tr>
+                <td>Amount&#8377;:</td>
+                <td><input type="number" name="amou" class="form-control" required></td>
+            </tr>
+            
+             <td></td>
+                <td>
+                    <button type="submit" class="btn btn-success">Add</button>
+                    {{errmsg}}
+                </td>
+            </tr>
+        </table>
+        </form>
+        <div style="background-color: lightsalmon;">&nbsp;</div>
+    </div>
+</body>
+</html>
+{% endblock %}

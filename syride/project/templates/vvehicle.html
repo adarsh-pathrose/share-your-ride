@@ -1,0 +1,73 @@
+{% extends 'userbase.html' %}
+{% block content %}
+<h4  class='text-center'>Search </h4>
+<form method="POST" class="post-form" action="search">
+    {% csrf_token %}
+    <table class="table table-striped table-bordered table-sm" >
+        
+        <tr>
+            <td>source:</td>
+           <td> 
+            <select name="source" class="form-control">
+               {% for v in s1 %}
+                <option value="{{ v.source }}">{{ v.source }}</option>
+               {% endfor %}
+            </select>
+        </td>
+        <td>destination:</td>
+        <td> 
+            <select name="destin" class="form-control">
+               {% for v in s2 %}
+                <option value="{{ v.destin }}">{{ v.destin }}</option>
+               {% endfor %}
+            </select>
+        </td>
+        <td>
+            <button type="submit" class="btn btn-success">search</button>
+            {{errmsg}}
+        </td>
+        </tr>
+    </table>
+    
+</form>
+<div class='text-center'><h3>Your  vehicle details</h3></div>
+<table class="table table-striped table-bordered table-sm" >
+    <thead class="thead-dark">
+    <tr>
+   
+    <th>vehicle owner</th>
+    <th>vtype</th>
+    <th>vehicle name</th>
+    <th>vehicle number</th>
+    <th>seat avilable</th>
+    <th>source</th>
+    <th>destination</th>
+    <th>TRAVELING date</th>
+    <th>starting time</th>
+    <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for v1 in v1 %}
+    <tr>
+   
+    <td>{{ v1.username }}</td>
+    <td>{{ v1.vtype }}</td>
+    <td>{{ v1.vname }}</td>
+    <td>{{ v1.vnumber}}</td>
+    <td>{{ v1.seatnum }}</td>
+    <td>{{ v1.source }}</td>
+    <td>{{ v1.destin }}</td>
+    <td>{{ v1.tdate }}</td>
+    <td>{{ v1.jtime }}</td>
+    <td>
+   <a href="/bookv/{{ v1.vid }}"><span class="glyphicon glyphicon-pencil btn btn-info">booking</span></a>
+    <!--<a href="/deletevehicle/{{ v1.vid}}"><span class="glyphicon glyphicon-remove"></span>Delete</a>-->
+    </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+
+
+{% endblock %}
